@@ -1,0 +1,113 @@
+<!-- ============================================================
+  TTS 07 · Công cụ tự tính: bao lâu thì trả hết khoản vay để đi Nhật (thanh trượt + 36 ô tháng)
+  Dán nguyên khối. Tự chứa CSS + JS. Bỏ dòng <link> nếu trang đã có font.
+============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<section class="tts-calc" aria-label="Công cụ tính thời gian trả nợ">
+  <p class="tts-h">Thử tự tính: bao lâu thì trả hết khoản vay để đi Nhật?</p>
+  <p class="tts-s">Kéo các thanh trượt hoặc chọn một tình huống. Mỗi ô dưới đây là một tháng trong hợp đồng ba năm: ô đỏ là tháng làm để trả nợ, ô xanh là tháng thật sự tích lũy cho gia đình.</p>
+  <div class="tts-box">
+    <div>
+      <div class="tts-presets" role="group" aria-label="Tình huống">
+        <button type="button" data-p="promise" aria-pressed="false">Lời hứa với Hiền</button>
+        <button type="button" data-p="duy" aria-pressed="true">Thực tế của Hiền</button>
+        <button type="button" data-p="avg" aria-pressed="false">Mức vay trung bình</button>
+      </div>
+      <label>Khoản vay <output class="tts-oL"></output><input type="range" class="tts-iL" min="20" max="350" step="10" value="200"></label>
+      <label>Trả nợ mỗi tháng <output class="tts-oS"></output><input type="range" class="tts-iS" min="3" max="40" step="1" value="15"></label>
+      <label>Lãi suất vay <output class="tts-oR"></output><input type="range" class="tts-iR" min="0" max="18" step="0.5" value="9"></label>
+      <p class="tts-hint">“Mức vay trung bình” 120 triệu đồng theo số liệu dẫn trong bài gốc; số tiền dành được mỗi tháng là giả định để bạn thay đổi.</p>
+    </div>
+    <div class="tts-res">
+      <div class="tts-rh">
+        <p class="tts-k">Thời gian chỉ để trả hết nợ</p>
+        <p class="tts-big" aria-live="polite"></p>
+        <div class="tts-months"><span class="tts-promise">Lời hứa: 6 tháng</span></div>
+        <div class="tts-mlab"><span>Tháng 1</span><span class="tts-pk"><i></i>Lời hứa: 6 tháng</span><span>Tháng 36</span></div>
+      </div>
+      <div class="tts-rt">
+      <p class="tts-sum" aria-live="polite"></p>
+      <p class="tts-fine">Mô phỏng đơn giản: dồn toàn bộ số tiền dành được vào trả nợ, lãi tính trên dư nợ giảm dần, chưa tính tiền lãi trong thời gian chờ xuất cảnh hay những tháng mất việc. Đây không phải số liệu của một người cụ thể.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.tts-calc{--t-ink:#151a2a;--t-mute:#596178;--t-line:#e2e5ec;--t-panel:#f3f4f8;--t-verm:#d6402a;--t-blue:#3f63c4;--t-bg:#fff;
+  container-type:inline-size;max-width:1080px;margin:40px auto;padding:0;color:var(--t-ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5}
+.tts-calc *{box-sizing:border-box}
+.tts-calc .tts-h{font:700 19px/1.3 "Be Vietnam Pro",system-ui,sans-serif;margin:0 0 4px}
+.tts-calc .tts-s{font-size:15px;color:var(--t-mute);margin:0 0 16px;max-width:66ch}
+.tts-calc .tts-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4cqi,48px);background:var(--t-panel);border-radius:14px;padding:clamp(20px,3.4cqi,36px)}
+.tts-calc label{display:block;font-weight:600;font-size:15px;margin:18px 0 0}
+.tts-calc label output{float:right;font-variant-numeric:tabular-nums}
+.tts-calc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:2px 0 0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.tts-calc input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--t-verm) var(--p,50%),#d5d9e2 var(--p,50%))}
+.tts-calc input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--t-verm) var(--p,50%),#d5d9e2 var(--p,50%))}
+.tts-calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:3px solid var(--t-verm);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.tts-calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--t-verm);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.tts-calc input[type=range]:focus-visible{outline:2px solid var(--t-verm);outline-offset:4px;border-radius:4px}
+.tts-calc .tts-hint{font-size:13px;color:var(--t-mute);margin:2px 0 0}
+.tts-calc .tts-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tts-calc .tts-presets button{font:600 14px "Be Vietnam Pro",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--t-line);background:var(--t-bg);color:var(--t-ink);cursor:pointer;margin:0}
+.tts-calc .tts-presets button[aria-pressed=true]{border-color:var(--t-verm);color:var(--t-verm)}
+.tts-calc button:focus-visible{outline:2px solid var(--t-verm);outline-offset:2px}
+.tts-calc .tts-k{font-size:14px;color:var(--t-mute);margin:0}
+.tts-calc .tts-big{font:700 clamp(48px,8cqi,76px)/1 "Be Vietnam Pro",system-ui,sans-serif;color:var(--t-verm);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.tts-calc .tts-big small{font-size:.36em;color:var(--t-ink);font-weight:600;margin-left:8px}
+.tts-calc .tts-months{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:2px;margin:26px 0 6px;position:relative}
+.tts-calc .tts-months i{display:block;height:38px;border-radius:2px;background:var(--t-blue);opacity:.8;position:relative;overflow:hidden}
+.tts-calc .tts-months i>u{position:absolute;top:0;bottom:0;left:0;background:var(--t-verm);text-decoration:none}
+.tts-calc .tts-mlab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--t-mute)}
+.tts-calc .tts-pk{display:none;align-items:center;gap:6px;color:var(--t-ink);font-weight:600}
+.tts-calc .tts-pk i{display:inline-block;width:12px;height:12px;border-radius:2px;box-shadow:inset 0 0 0 2px var(--t-ink)}
+.tts-calc .tts-promise{position:absolute;left:16.667%;top:-20px;font-size:12px;font-weight:600;white-space:nowrap;transform:translateX(-50%);z-index:1}
+.tts-calc .tts-promise::after{content:"";position:absolute;left:50%;top:16px;width:2px;height:44px;background:var(--t-ink)}
+.tts-calc .tts-sum{font-size:16px;line-height:1.55;margin:16px 0 0}
+.tts-calc .tts-fine{font-size:12.5px;color:var(--t-mute);margin:14px 0 0}
+@container (max-width:760px){
+  .tts-calc .tts-box{grid-template-columns:minmax(0,1fr);gap:4px;padding:0 16px 20px}
+  .tts-calc .tts-res{display:contents}
+  .tts-calc .tts-rh{order:-1;position:sticky;top:var(--tts-sticky-top,0px);z-index:2;background:var(--t-panel);margin:0 -16px;padding:16px 16px 12px;border-radius:14px 14px 0 0;border-bottom:1px solid var(--t-line)}
+  .tts-calc .tts-rh.tts-stuck{border-radius:0;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+  .tts-calc .tts-big{font-size:44px;margin:2px 0 0}
+  .tts-calc .tts-months{grid-template-columns:repeat(18,minmax(0,1fr));margin:12px 0 6px}
+  .tts-calc .tts-months i{height:22px}
+  .tts-calc .tts-months i:nth-of-type(6){overflow:visible}
+  .tts-calc .tts-months i:nth-of-type(6)::after{content:"";position:absolute;inset:-2px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--t-ink)}
+  .tts-calc .tts-promise{display:none}.tts-calc .tts-pk{display:inline-flex}
+  .tts-calc .tts-presets{margin-top:14px}
+  .tts-calc label{margin-top:14px}
+  .tts-calc .tts-rt{padding-top:4px}
+  .tts-calc .tts-sum{font-size:15px}}
+</style>
+<script>
+(function(){
+  var nf=new Intl.NumberFormat('vi-VN'),nf1=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1});
+  var PRE={promise:[200,35,9],duy:[200,15,9],avg:[120,15,9]};
+  function months(P,A,rate){var r=rate/1200;if(r===0)return P/A;if(A<=P*r)return Infinity;return -Math.log(1-r*P/A)/Math.log(1+r)}
+  document.querySelectorAll('.tts-calc:not([data-ready])').forEach(function(root){root.setAttribute('data-ready','');
+    var q=function(s){return root.querySelector(s)},iL=q('.tts-iL'),iS=q('.tts-iS'),iR=q('.tts-iR'),strip=q('.tts-months'),btns=root.querySelectorAll('.tts-presets button');
+    for(var i=0;i<36;i++){var c=document.createElement('i');c.appendChild(document.createElement('u'));strip.appendChild(c)}
+    var cells=strip.querySelectorAll('i');
+    function fill(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+    var rh=q('.tts-rh');
+    if('IntersectionObserver' in window){var sen=document.createElement('div');sen.style.cssText='height:1px;margin-bottom:-1px';var bx=q('.tts-box');bx.parentNode.insertBefore(sen,bx);
+      new IntersectionObserver(function(es){var e=es[0];rh.classList.toggle('tts-stuck',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(sen)}
+    function calc(){
+      [iL,iS,iR].forEach(fill);
+      var P=+iL.value,A=+iS.value,R=+iR.value;
+      q('.tts-oL').textContent=P+' triệu đồng';q('.tts-oS').textContent=A+' triệu đồng';q('.tts-oR').textContent=nf1.format(R)+'%/năm';
+      var n=months(P,A,R);
+      cells.forEach(function(c,i){c.firstChild.style.width=(Math.max(0,Math.min(1,n-i))*100)+'%'});
+      if(!isFinite(n)){q('.tts-big').innerHTML='<span style="font-size:.6em">Không trả hết</span>';q('.tts-sum').textContent='Với mức này, tiền lãi lớn hơn số tiền bạn trả mỗi tháng: khoản nợ không bao giờ giảm.';return}
+      var m=Math.ceil(n);q('.tts-big').innerHTML=m+'<small>tháng</small>';
+      q('.tts-sum').innerHTML=m>36?'Hết hợp đồng ba năm vẫn <b style="color:var(--t-verm)">chưa trả xong</b>: còn khoảng '+Math.ceil(n-36)+' tháng nợ.'
+        :'Khoảng <b>'+nf1.format(n/12)+' năm</b> đầu chỉ để trả nợ, '+(n/6<1.15?'khớp với “sáu tháng” mà Hiền được hứa.':'gấp '+nf1.format(n/6)+' lần “sáu tháng” mà Hiền được hứa.')+' Nếu mọi thứ suôn sẻ đến hết hợp đồng, gia đình còn tích lũy được khoảng <b>'+nf.format(Math.round(Math.max(0,36-n)*A))+' triệu đồng</b>.';
+    }
+    [iL,iS,iR].forEach(function(el){el.addEventListener('input',function(){btns.forEach(function(b){b.setAttribute('aria-pressed','false')});calc()})});
+    btns.forEach(function(b){b.addEventListener('click',function(){var p=PRE[b.dataset.p];iL.value=p[0];iS.value=p[1];iR.value=p[2];btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()})});
+    calc();
+  });
+})();
+</script>
