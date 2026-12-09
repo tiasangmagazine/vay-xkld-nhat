@@ -111,3 +111,29 @@
   });
 })();
 </script>
+<!-- Tự báo chiều cao cho iframe bên ngoài -->
+<script>
+(function () {
+  var last = 0;
+  function sendHeight() {
+    var el = document.querySelector('.tts-calc') || document.body;
+    var cs = getComputedStyle(document.body);
+    var h = Math.ceil(
+      el.getBoundingClientRect().bottom + window.scrollY +
+      parseFloat(cs.marginBottom || 0) + parseFloat(cs.paddingBottom || 0)
+    );
+    if (h && h !== last) {
+      last = h;
+      window.parent.postMessage({ type: 'tts-height', height: h }, '*');
+    }
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+  // Phòng khi font hoặc ảnh tải chậm
+  setTimeout(sendHeight, 500);
+  setTimeout(sendHeight, 1500);
+})();
+</script>
